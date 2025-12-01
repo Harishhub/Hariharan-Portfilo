@@ -1,0 +1,397 @@
+<!-- ...existing code... -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title> Hariharan — Full‑Stack Software Developer</title>
+
+  <!-- Fonts & icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#0f1720;
+      --muted:#98a0ad;
+      --accent:#7c5cff; /* violet accent */
+      --accent-2:#00c2a8; /* secondary teal */
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      --max-width:1100px;
+      --container-padding:28px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg, var(--bg) 0%, #061018 100%);
+      color:#e6eef3;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:32px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--max-width);
+      padding:var(--container-padding);
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      margin-bottom:28px;
+    }
+
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:48px;height:48px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:inline-grid;place-items:center;font-weight:700;color:#041017;
+      box-shadow:0 6px 18px rgba(124,92,255,0.18);
+      flex-shrink:0;
+    }
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      margin-left:18px;
+      font-weight:600;
+      transition:color .18s, transform .18s;
+    }
+    nav a:hover{color:var(--accent); transform:translateY(-2px)}
+
+    main{
+      background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);
+      border-radius:16px;
+      padding:28px;
+      box-shadow:0 8px 30px rgba(2,6,23,0.6);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:28px;
+      align-items:center;
+    }
+    .intro h1{
+      margin:0 0 8px 0;
+      font-size:clamp(28px,4.6vw,40px);
+      letter-spacing:-0.02em;
+    }
+    .intro p{color:var(--muted); margin:0 0 16px 0; max-width:70ch}
+    .cta{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+    }
+    .btn{
+      border:0;padding:10px 14px;border-radius:10px;font-weight:600;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#041017; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+      box-shadow:0 8px 18px rgba(0,0,0,0.4), 0 2px 6px rgba(124,92,255,0.12);
+      transition:transform .16s, box-shadow .16s;
+    }
+    .btn.secondary{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+      box-shadow:none;
+    }
+    .btn:hover{transform:translateY(-4px)}
+    .card{
+      background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:0 6px 20px rgba(2,6,23,0.5);
+    }
+
+    .profile{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+    .avatar{
+      width:92px;height:92px;border-radius:14px;flex-shrink:0;
+      background:linear-gradient(135deg,var(--accent-2),var(--accent));
+      display:grid;place-items:center;font-weight:700;color:#041017;font-size:28px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.45);
+    }
+    .meta small{color:var(--muted)}
+
+    section{margin-top:26px}
+
+    .grid{
+      display:grid;
+      gap:18px;
+      grid-template-columns:repeat(3, 1fr);
+    }
+    .skills-list{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{
+      background:var(--glass); color:var(--muted); padding:8px 10px;border-radius:999px;font-weight:600;
+      transition:transform .14s, color .14s, background .14s;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .chip:hover{transform:translateY(-4px); color:var(--accent)}
+
+    /* Projects */
+    .projects{display:grid;gap:14px}
+    .project{
+      display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      transition:transform .16s, box-shadow .16s;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .project:hover{transform:translateY(-8px); box-shadow:0 20px 40px rgba(2,6,23,0.6)}
+    .project h4{margin:0}
+    .project p{margin:0;color:var(--muted);font-size:0.95rem}
+    .project .links{display:flex;gap:10px;margin-top:8px}
+    .link{
+      font-weight:700;color:var(--muted); font-size:0.95rem;
+      text-decoration:none; padding:8px 12px;border-radius:10px;
+      border:1px solid rgba(255,255,255,0.03); background:rgba(255,255,255,0.01);
+      transition:all .14s;
+    }
+    .link:hover{color:#041017; background:linear-gradient(90deg,var(--accent),var(--accent-2)); border:none}
+
+    /* Experience timeline */
+    .timeline{display:flex;flex-direction:column;gap:14px}
+    .role{display:flex;gap:14px;align-items:flex-start}
+    .role .when{color:var(--muted);font-size:0.92rem;min-width:120px}
+    .role .what{background:transparent}
+    .role h5{margin:0}
+    .role p{margin:6px 0 0 0;color:var(--muted)}
+
+    /* Contact */
+    form{display:grid;gap:10px}
+    input,textarea{
+      background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:8px;color:inherit;
+      resize:vertical;
+    }
+    label{font-size:0.9rem;color:var(--muted)}
+    .row{display:flex;gap:10px}
+    .row > *{flex:1}
+
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:0.92rem}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      body{padding:18px}
+      .grid{grid-template-columns:1fr}
+      nav a{margin-left:12px}
+      .avatar{width:72px;height:72px;font-size:22px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *{transition:none!important; animation:none!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo" aria-hidden="true">H</div>
+        <div>
+          <div style="font-weight:700">Hariharan </div>
+          <div style="font-size:0.85rem;color:var(--muted)">Full‑Stack Software Developer</div>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <h1>Hariharan — Building reliable, scalable web applications</h1>
+          <p>Full Stack Developer proficient in frontend development, backend logic, and database integration for scalable applications.</p>
+
+          <div class="cta">
+            <a class="btn" href="#projects">See Projects</a>
+            <a class="btn secondary" href="mailto:harishmadesh777@gmail.com">Hire Me</a>
+          </div>
+        </div>
+
+        <aside class="card profile" aria-label="profile card">
+          <div class="avatar">H</div>
+          <div class="meta">
+            <div style="font-weight:700">Hariharan</div>
+            <small>Seattle, WA • Open to remote</small>
+            <div style="margin-top:12px;color:var(--muted)">Tech: Java · Springboot ·PostgreSQL · Docker · AWS</div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about">
+        <div class="card">
+          <h3>About</h3>
+          <p style="color:var(--muted);margin-top:8px">I build end‑to‑end web applications with attention to performance, maintainability. My background spans product teams and infrastructure work — I enjoy taking ambiguous problems and turning them into reliable, documented solutions.</p>
+        </div>
+      </section>
+
+      <section id="skills" style="margin-top:18px">
+        <h3>Skills</h3>
+        <div class="card" style="margin-top:12px">
+          <div class="skills-list">
+            <span class="chip">Core Java</span>
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">PostgreSQL</span>
+            <span class="chip">MySql</span>
+            <span class="chip">AWS</span>
+            <span class="chip">Oracle</span>
+            <span class="chip">Dockers</span>
+            <span class="chip">SprintBoot</span>
+            <span class="chip">Figma</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h3 style="margin-top:18px">Projects</h3>
+        <div class="card projects" style="margin-top:12px">
+          <article class="project">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h4>Project One — Smart Blood Donation & Emergency Request System</h4>
+              <small style="color:var(--muted)">NetBeans  · JavaFx · PostgreSQL</small>
+            </div>
+            <p> Developed an intelligent donation request system using Java to automate donor matching, emergency alerts, and request processing.</p>
+            <div class="links">
+              <a class="link" target="_blank" rel="noopener noreferrer" href="https://github.com/Harishhub/Blood_Donation-System-Application.git">GitHub</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h4>Project Two — Appointment Scheduler System</h4>
+              <small style="color:var(--muted)">NetBeans · JavaFx · PostgreSQL</small>
+            </div>
+            <p>Built a Java-based appointment scheduling system enabling automated slot booking, reminders, and user management.</p>
+            <div class="links">
+              <a class="link" target="_blank" rel="noopener noreferrer" href="https://github.com/Harishhub/Appointment-Scheduler-System-Application.git">GitHub</a>
+            </div>
+          </article>
+
+
+          <article class="project">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h4>Project Three — E-Commerce Website</h4>
+              <small style="color:var(--muted)">HTML · CSS · JavaScript</small>
+            </div>
+            <p>Developed an e-commerce web application with product catalog, cart management, order processing, and secure user authentication.</p>
+            <div class="links">
+              <a class="link" target="_blank" rel="noopener noreferrer" href="https://github.com/your-username/project-two">GitHub</a>
+              <a class="link" target="_blank" rel="noopener noreferrer" href="https://harishhub.github.io/E-Commerce-Website/">Live demo</a>
+            </div>
+          </article>
+
+          
+          <article class="project">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h4>Project Four — Blood Blood_Donation Website</h4>
+              <small style="color:var(--muted)">HTML · CSS · JavaScript</small>
+            </div>
+            <p>Built a responsive blood donation website supporting donor registration, blood availability tracking, and emergency request submission</p>
+            <div class="links">
+              <a class="link" target="_blank" rel="noopener noreferrer" href="https://github.com/Harishhub/Blood-Donation-Website.git">GitHub</a>
+              <a class="link" target="_blank" rel="noopener noreferrer" href="https://harishhub.github.io/Blood-Donation-Website/">Live demo</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h4>Project Five - Console applications</h4>
+              <small style="color:var(--muted)">  Java · Oops </small>
+            </div>
+            <p>Created multiple Java console applications demonstrating strong OOP principles, clean logic design, and real-time user interaction</p>
+            <div class="links">
+              <a class="link" target="_blank" rel="noopener noreferrer" href="https://github.com/Harishhub/Console-Applications.git">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      
+      <section id="education">
+        <h3 style="margin-top:18px">Education</h3>
+        <div class="card" style="margin-top:12px">
+          <div>
+            <strong>B.Sc Computer Science</strong> — Alagappa University, 2022 — 2025
+            <p style="color:var(--muted);margin-top:6px">Relevant coursework:Java Full‑Stack Development in Magizhichi Software</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h3 style="margin-top:18px">Contact</h3>
+        <div class="card" style="margin-top:12px;display:grid;grid-template-columns:1fr 360px;gap:18px">
+          <div>
+            <form onsubmit="handleSubmit(event)">
+              <label for="name">Name</label>
+              <input id="name" name="name" required placeholder="Your name" />
+
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required placeholder="you@example.com" />
+
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="6" required placeholder="Brief description of your project or role"></textarea>
+
+              <div style="margin-top:8px;display:flex;gap:8px">
+                <button class="btn" type="submit">Send message</button>
+                <a class="btn secondary" href="mailto:harishmadesh777@gmail.com">Email directly</a>
+              </div>
+            </form>
+            <script>
+              function handleSubmit(e){
+                e.preventDefault();
+                const f = e.target;
+                const subject = encodeURIComponent('Portfolio inquiry from ' + f.name.value);
+                const body = encodeURIComponent(`Name: ${f.name.value}\nEmail: ${f.email.value}\n\n${f.message.value}`);
+                // mailto fallback (no backend)
+                window.location.href = `mailto:you@example.com?subject=${subject}&body=${body}`;
+              }
+            </script>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;justify-content:center">
+            <div style="color:var(--muted)">Prefer direct links:</div>
+            <a class="link" href="https://github.com/Harishhub" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="link" href="https://www.linkedin.com/in/hariharan-harish-423653379" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <div style="color:var(--muted);margin-top:8px">Or email: <a href="harishmadesh777@gmail.com" style="color:var(--accent)">harishmadesh777@gmail.com</a></div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div style="margin-top:18px">© <span id="year"></span> Hariharan — Built with care.</div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
